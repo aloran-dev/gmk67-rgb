@@ -18,6 +18,8 @@ import os
 import time
 from dataclasses import dataclass, field
 
+from i18n import _
+
 VID, PID = 0x05AC, 0x024F
 # Debe coincidir con 70-gmk67.rules; la app lo muestra si no hay permiso sobre el hidraw
 UDEV_RULE = ('SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="024f", '
@@ -46,32 +48,32 @@ DIR_NONE, DIR_LR, DIR_UD = 0, 1, 2
 # (valor, nombre, admite color, admite velocidad, tipo de dirección)
 # Valores de la tabla de modos del driver (1033.lan, ids 200-219).
 MODES = [
-    (0x01, "Estático", True, False, DIR_NONE),
-    (0x02, "Encender al pulsar", True, True, DIR_NONE),
-    (0x03, "Apagar al pulsar", True, True, DIR_NONE),
-    (0x04, "Destellos", True, True, DIR_NONE),
-    (0x05, "Lluvia", True, True, DIR_NONE),
-    (0x06, "Colores aleatorios", False, True, DIR_NONE),
-    (0x07, "Respiración", True, True, DIR_NONE),
-    (0x08, "Ciclo de espectro", False, True, DIR_NONE),
-    (0x09, "Hacia fuera", True, True, DIR_NONE),
-    (0x0A, "Desplazamiento", True, True, DIR_UD),
-    (0x0B, "Ola", True, True, DIR_LR),
-    (0x0C, "Giro", True, True, DIR_NONE),
-    (0x0D, "Explosión", True, True, DIR_NONE),
-    (0x0E, "Lanzamiento", True, True, DIR_NONE),
-    (0x0F, "Ondas", True, True, DIR_NONE),
-    (0x10, "Flujo", True, True, DIR_LR),
-    (0x11, "Pulsos", True, True, DIR_NONE),
-    (0x12, "Inclinado", True, True, DIR_NONE),
-    (0x13, "Lanzadera", True, True, DIR_LR),
-    (0x00, "Apagado", False, False, DIR_NONE),
+    (0x01, _("Estático"), True, False, DIR_NONE),
+    (0x02, _("Encender al pulsar"), True, True, DIR_NONE),
+    (0x03, _("Apagar al pulsar"), True, True, DIR_NONE),
+    (0x04, _("Destellos"), True, True, DIR_NONE),
+    (0x05, _("Lluvia"), True, True, DIR_NONE),
+    (0x06, _("Colores aleatorios"), False, True, DIR_NONE),
+    (0x07, _("Respiración"), True, True, DIR_NONE),
+    (0x08, _("Ciclo de espectro"), False, True, DIR_NONE),
+    (0x09, _("Hacia fuera"), True, True, DIR_NONE),
+    (0x0A, _("Desplazamiento"), True, True, DIR_UD),
+    (0x0B, _("Ola"), True, True, DIR_LR),
+    (0x0C, _("Giro"), True, True, DIR_NONE),
+    (0x0D, _("Explosión"), True, True, DIR_NONE),
+    (0x0E, _("Lanzamiento"), True, True, DIR_NONE),
+    (0x0F, _("Ondas"), True, True, DIR_NONE),
+    (0x10, _("Flujo"), True, True, DIR_LR),
+    (0x11, _("Pulsos"), True, True, DIR_NONE),
+    (0x12, _("Inclinado"), True, True, DIR_NONE),
+    (0x13, _("Lanzadera"), True, True, DIR_LR),
+    (0x00, _("Apagado"), False, False, DIR_NONE),
 ]
 
 # Direcciones en bruto: 0 izq→der, 1 der→izq, 2 abajo→arriba, 3 arriba→abajo
 DIRECTIONS = {
-    DIR_LR: [(0, "Izquierda → derecha"), (1, "Derecha → izquierda")],
-    DIR_UD: [(2, "Abajo → arriba"), (3, "Arriba → abajo")],
+    DIR_LR: [(0, _("Izquierda → derecha")), (1, _("Derecha → izquierda"))],
+    DIR_UD: [(2, _("Abajo → arriba")), (3, _("Arriba → abajo"))],
 }
 
 
@@ -154,7 +156,7 @@ def find_hidraw():
         # y es la del teclado (05 01 09 06); un teclado Apple real no lo tiene.
         if desc.startswith(b"\x05\x01\x09\x06") and b"\x95\x40\x75\x08\xb1\x02" in desc:
             return "/dev/" + os.path.basename(sysdir)
-    raise DeviceNotFound("No se encontró el GMK67 conectado por cable USB")
+    raise DeviceNotFound(_("No se encontró el GMK67 conectado por cable USB"))
 
 
 class Keyboard:
@@ -189,7 +191,12 @@ class Keyboard:
         self.send(pkt)
         reply = self.read()
         if reply[:2] != bytes([HEADER, cmd]) or reply[3] != 0x01:
-            raise ProtocolError(f"El teclado no confirmó el comando {cmd:02x}: {reply[:9].hex(' ')}")
+            raise ProtocolError(
+                _("El teclado no confirmó el comando {cmd:02x}: {reply}").format(
+                    cmd=cmd,
+                    reply=reply[:9].hex(" ")
+                )
+            )
 
     def set_effect(self, effect: Effect):
         self.command(CMD_SOFTWARE_EFFECT)

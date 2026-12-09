@@ -4,8 +4,9 @@ import colorsys
 import math
 
 import gi
+
 gi.require_version("Gtk", "4.0")
-from gi.repository import GObject, Gdk, Gtk
+from gi.repository import Gdk, GObject, Gtk
 
 SV_WIDTH, SV_HEIGHT = 240, 150
 PAD = 8  # margen para que el indicador no se corte en los bordes

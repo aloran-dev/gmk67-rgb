@@ -8,10 +8,15 @@ UDEVDIR ?= $(PREFIX)/lib/udev/rules.d
 
 DATADIR = $(DESTDIR)$(PREFIX)/share
 
-install:
+translations:
+	msgfmt --check locale/en/LC_MESSAGES/gmk67.po -o locale/en/LC_MESSAGES/gmk67.mo
+
+install: translations
 	install -Dm644 gmk67.py       $(DATADIR)/gmk67-rgb/gmk67.py
 	install -Dm644 colorpicker.py $(DATADIR)/gmk67-rgb/colorpicker.py
+	install -Dm644 i18n.py        $(DATADIR)/gmk67-rgb/i18n.py
 	install -Dm755 gmk67-rgb      $(DATADIR)/gmk67-rgb/gmk67-rgb
+	install -Dm644 locale/en/LC_MESSAGES/gmk67.mo $(DATADIR)/gmk67-rgb/locale/en/LC_MESSAGES/gmk67.mo
 	install -d $(DESTDIR)$(PREFIX)/bin
 	ln -sf ../share/gmk67-rgb/gmk67-rgb $(DESTDIR)$(PREFIX)/bin/gmk67-rgb
 	install -Dm644 data/$(APP_ID).desktop      $(DATADIR)/applications/$(APP_ID).desktop
@@ -34,4 +39,4 @@ endif
 deb:
 	packaging/deb/build-deb.sh $(VERSION)
 
-.PHONY: install uninstall deb
+.PHONY: translations install uninstall deb
