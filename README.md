@@ -11,6 +11,8 @@ La app busca ser sencilla, simplemente eliges un efecto y un color, ajustas el b
 - Historial con los últimos 8 colores aplicados.
 - Corrección de color para los LEDs del teclado: sin ella, el naranja se ve amarillo y los verdes azulados se ven azules.
 - Al abrirse, lee el efecto que tiene puesto el teclado.
+- Interfaz disponible en español e inglés, con detección
+  automática del idioma del sistema.
 
 ## Compatibilidad
 
@@ -39,7 +41,7 @@ El `.deb` y el `.rpm` instalan una regla udev que da acceso al teclado al usuari
 
 ### Desde el código fuente
 
-Necesitas Python 3, PyGObject, GTK 4.12+ y libadwaita 1.4+ (en Ubuntu/Debian: `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`).
+Necesitas Python 3, PyGObject, GTK 4.12+, libadwaita 1.4+ y GNU gettext (en Ubuntu/Debian: `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gettext`).
 
 ```sh
 git clone https://github.com/aloran-dev/gmk67-rgb.git
@@ -47,6 +49,24 @@ cd gmk67-rgb
 ./install.sh            # app en ~/.local + regla udev (pide sudo)
 ./install.sh --uninstall
 ```
+
+## Idiomas
+
+La aplicación está disponible en español e inglés.
+El idioma se selecciona automáticamente según la configuración
+regional del sistema. Si no existe una traducción para el idioma
+del usuario, se utiliza el español.
+
+También se puede seleccionar el idioma manualmente:
+
+```bash
+LANGUAGE=en gmk67-rgb  # Inglés
+LANGUAGE=es gmk67-rgb  # Español
+```
+
+Las traducciones utilizan GNU gettext y se encuentran en el
+directorio `locale/`. Se compilan automáticamente durante
+la instalación mediante `make install`.
 
 ## Protocolo
 

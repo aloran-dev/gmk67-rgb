@@ -8,6 +8,8 @@ import sys
 import threading
 from dataclasses import asdict
 
+from i18n import _
+
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 
 import gi
@@ -88,19 +90,19 @@ class Window(Adw.ApplicationWindow):
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        self.apply_btn = Gtk.Button(label="Aplicar", css_classes=["suggested-action"])
+        self.apply_btn = Gtk.Button(label=_("Aplicar"), css_classes=["suggested-action"])
         self.apply_btn.connect("clicked", self.on_apply)
         header.pack_end(self.apply_btn)
         menu = Gio.Menu()
-        menu.append("Acerca de GMK67", "app.about")
+        menu.append(_("Acerca de GMK67"), "app.about")
         header.pack_start(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu))
         view.add_top_bar(header)
 
         page = Adw.PreferencesPage()
 
         # Efecto
-        group = Adw.PreferencesGroup(title="Efecto")
-        self.mode_row = Adw.ComboRow(title="Modo", model=Gtk.StringList.new([m[1] for m in gmk67.MODES]))
+        group = Adw.PreferencesGroup(title=_("Efecto"))
+        self.mode_row = Adw.ComboRow(title=_("Modo"), model=Gtk.StringList.new([m[1] for m in gmk67.MODES]))
         self.mode_row.connect("notify::selected", self.on_mode_changed)
         group.add(self.mode_row)
         page.add(group)
@@ -123,18 +125,18 @@ class Window(Adw.ApplicationWindow):
         preset_row = Adw.PreferencesRow(activatable=False, child=presets)
         self.color_group.add(preset_row)
 
-        self.random_row = Adw.SwitchRow(title="Colores aleatorios",
-                                        subtitle="Ignora el color elegido")
+        self.random_row = Adw.SwitchRow(title=_("Colores aleatorios"),
+                                        subtitle=_("Ignora el color elegido"))
         self.random_row.connect("notify::active", self.on_changed)
         self.color_group.add(self.random_row)
         page.add(self.color_group)
 
         # Animación
-        group = Adw.PreferencesGroup(title="Ajustes")
-        self.brightness_row, self.brightness = self.make_scale_row(group, "Brillo")
-        self.speed_row, self.speed = self.make_scale_row(group, "Velocidad")
+        group = Adw.PreferencesGroup(title=_("Ajustes"))
+        self.brightness_row, self.brightness = self.make_scale_row(group, _("Brillo"))
+        self.speed_row, self.speed = self.make_scale_row(group, _("Velocidad"))
         self.dir_model = Gtk.StringList()
-        self.dir_row = Adw.ComboRow(title="Dirección", model=self.dir_model)
+        self.dir_row = Adw.ComboRow(title=_("Dirección"), model=self.dir_model)
         self.dir_row.connect("notify::selected", self.on_changed)
         group.add(self.dir_row)
         page.add(group)
@@ -242,7 +244,7 @@ class Window(Adw.ApplicationWindow):
             try:
                 with gmk67.Keyboard() as kb:
                     kb.set_effect(self.profile.effects[self.profile.active])
-                msg = "Aplicado"
+                msg = _("Aplicado")
             except gmk67.DeviceNotFound as e:
                 msg = str(e)
             except gmk67.ProtocolError as e:
@@ -251,7 +253,9 @@ class Window(Adw.ApplicationWindow):
                 msg = None
                 GLib.idle_add(self.show_udev_help)
             except OSError as e:
-                msg = f"Error al hablar con el teclado: {e.strerror or e}"
+                msg = _("Error al hablar con el teclado: {error}").format(
+                    error=e.strerror or e
+                )
             GLib.idle_add(self.done, msg)
 
         threading.Thread(target=worker, daemon=True).start()
@@ -268,12 +272,12 @@ class Window(Adw.ApplicationWindow):
                             css_classes=["card"])
         view.get_buffer().set_text(UDEV_COMMAND)
         dialog = Adw.AlertDialog(
-            heading="Falta permiso para usar el teclado",
-            body="Ejecuta estos comandos en una terminal una sola vez. "
-                 "Dan acceso al teclado al usuario con sesión iniciada.",
+            heading=_("Falta permiso para usar el teclado"),
+            body=_("Ejecuta estos comandos en una terminal una sola vez. "
+                "Dan acceso al teclado al usuario con sesión iniciada."),
             extra_child=view)
-        dialog.add_response("copy", "Copiar comandos")
-        dialog.add_response("close", "Cerrar")
+        dialog.add_response("copy", _("Copiar comandos"))
+        dialog.add_response("close", _("Cerrar"))
         dialog.set_default_response("copy")
         dialog.connect("response", lambda _d, r: r == "copy" and
                        self.get_clipboard().set(UDEV_COMMAND))
@@ -287,11 +291,11 @@ class App(Adw.Application):
         about.connect("activate", self.on_about)
         self.add_action(about)
 
-    def on_about(self, *_):
+    def on_about(self, *args):
         Adw.AboutDialog(
             application_name="GMK67", application_icon=APP_ID, version=VERSION,
             developer_name="Daniel Alvarez", license_type=Gtk.License.GPL_3_0,
-            comments="Control de las luces RGB del teclado Zuoya GMK67 (v1)",
+            comments=_("Control de las luces RGB del teclado Zuoya GMK67 (v1)"),
             website="https://github.com/aloran-dev/gmk67-rgb",
             issue_url="https://github.com/aloran-dev/gmk67-rgb/issues",
         ).present(self.get_active_window())

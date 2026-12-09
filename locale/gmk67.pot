@@ -1,0 +1,190 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 17:51+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gmk67.py:51
+msgid "Estático"
+msgstr ""
+
+#: gmk67.py:52
+msgid "Encender al pulsar"
+msgstr ""
+
+#: gmk67.py:53
+msgid "Apagar al pulsar"
+msgstr ""
+
+#: gmk67.py:54
+msgid "Destellos"
+msgstr ""
+
+#: gmk67.py:55
+msgid "Lluvia"
+msgstr ""
+
+#: gmk67.py:56 gmk67-rgb:128
+msgid "Colores aleatorios"
+msgstr ""
+
+#: gmk67.py:57
+msgid "Respiración"
+msgstr ""
+
+#: gmk67.py:58
+msgid "Ciclo de espectro"
+msgstr ""
+
+#: gmk67.py:59
+msgid "Hacia fuera"
+msgstr ""
+
+#: gmk67.py:60
+msgid "Desplazamiento"
+msgstr ""
+
+#: gmk67.py:61
+msgid "Ola"
+msgstr ""
+
+#: gmk67.py:62
+msgid "Giro"
+msgstr ""
+
+#: gmk67.py:63
+msgid "Explosión"
+msgstr ""
+
+#: gmk67.py:64
+msgid "Lanzamiento"
+msgstr ""
+
+#: gmk67.py:65
+msgid "Ondas"
+msgstr ""
+
+#: gmk67.py:66
+msgid "Flujo"
+msgstr ""
+
+#: gmk67.py:67
+msgid "Pulsos"
+msgstr ""
+
+#: gmk67.py:68
+msgid "Inclinado"
+msgstr ""
+
+#: gmk67.py:69
+msgid "Lanzadera"
+msgstr ""
+
+#: gmk67.py:70
+msgid "Apagado"
+msgstr ""
+
+#: gmk67.py:75
+msgid "Izquierda → derecha"
+msgstr ""
+
+#: gmk67.py:75
+msgid "Derecha → izquierda"
+msgstr ""
+
+#: gmk67.py:76
+msgid "Abajo → arriba"
+msgstr ""
+
+#: gmk67.py:76
+msgid "Arriba → abajo"
+msgstr ""
+
+#: gmk67.py:159
+msgid "No se encontró el GMK67 conectado por cable USB"
+msgstr ""
+
+#: gmk67.py:195
+#, python-brace-format
+msgid "El teclado no confirmó el comando {cmd:02x}: {reply}"
+msgstr ""
+
+#: gmk67-rgb:93
+msgid "Aplicar"
+msgstr ""
+
+#: gmk67-rgb:97
+msgid "Acerca de GMK67"
+msgstr ""
+
+#: gmk67-rgb:104
+msgid "Efecto"
+msgstr ""
+
+#: gmk67-rgb:105
+msgid "Modo"
+msgstr ""
+
+#: gmk67-rgb:129
+msgid "Ignora el color elegido"
+msgstr ""
+
+#: gmk67-rgb:135
+msgid "Ajustes"
+msgstr ""
+
+#: gmk67-rgb:136
+msgid "Brillo"
+msgstr ""
+
+#: gmk67-rgb:137
+msgid "Velocidad"
+msgstr ""
+
+#: gmk67-rgb:139
+msgid "Dirección"
+msgstr ""
+
+#: gmk67-rgb:247
+msgid "Aplicado"
+msgstr ""
+
+#: gmk67-rgb:256
+#, python-brace-format
+msgid "Error al hablar con el teclado: {error}"
+msgstr ""
+
+#: gmk67-rgb:275
+msgid "Falta permiso para usar el teclado"
+msgstr ""
+
+#: gmk67-rgb:276
+msgid ""
+"Ejecuta estos comandos en una terminal una sola vez. Dan acceso al teclado "
+"al usuario con sesión iniciada."
+msgstr ""
+
+#: gmk67-rgb:279
+msgid "Copiar comandos"
+msgstr ""
+
+#: gmk67-rgb:280
+msgid "Cerrar"
+msgstr ""
+
+#: gmk67-rgb:298
+msgid "Control de las luces RGB del teclado Zuoya GMK67 (v1)"
+msgstr ""
